@@ -46,6 +46,16 @@ Next time, go back to **Code → Codespaces** and click the workspace you alread
 
 If you don't see *Show Preview*, wait for the workspace to finish loading, then try again.
 
+### Try the time capsule
+
+The site is called **To My Future Self**. Use **Letters** to write to a future version of yourself, **Photo, video & music memories** to save up to three small media files for a future date, and **My life right now** to keep dated snapshots of this chapter. The home page also suggests milestone capsules for a 21st birthday, graduation, and one year from now. Set the actual birthday or graduation date yourself before sealing the capsule.
+
+Capsules unlock when you return to the site on or after their selected date. Images are limited to 1 MB each, and videos and audio to 2 MB each. This is a front-end prototype: capsule text, media, and snapshots are stored in this browser on this device only. They are not encrypted, synced, or backed up, and clearing this browser's site data will erase them. There is no account or email reminder.
+
+Letters can include up to three photos. They are private by default. You can choose **Share when it opens**; after the letter unlocks, use your device's share menu to choose family or friends, or copy the text to send yourself. Nothing is sent automatically, and the site does not create public links or store a shared copy online.
+
+The **Family letters** page demonstrates letters from one person to another: add a named inbox profile, write a letter as a sender, choose the recipient and future opening date, then switch to that profile's inbox to read it on or after the date. This is only a same-browser simulation. It has no accounts, identity checks, cross-device delivery, or notifications; anyone using the browser can switch profiles, and the saved content is not confidential. A real family-letter service would need secure accounts and server-side storage and date-based delivery.
+
 ## Step 4 — Build with Copilot
 
 1. Open the **Chat** panel (the speech-bubble/Copilot icon, top or left side).
@@ -59,9 +69,9 @@ This project already contains instructions telling Copilot the rules (plain HTML
 
 Copy one, fill in the blanks, and send it:
 
-> Our startup idea is: **[one sentence]**. Our customers are **[who]**, and the problem we solve is **[problem]**. Update `data.js` and the text in `index.html` so the site describes our startup. Don't change the layout yet.
+> Update the product name and tagline in `data.js` and `index.html` to: **[your idea]**. Keep the existing letter, journal, photo, and future-date capsule experience working.
 
-> Replace the sample listings in `data.js` with 8 realistic but fake examples that fit our startup.
+> Make the capsule cards show the date and type more clearly. Keep the page responsive and don't add any outside libraries.
 
 > Add a page that shows how our product gets more valuable as more people use it. Use fake numbers so we can compare 10 users with 10,000 users.
 
@@ -135,7 +145,7 @@ That link is your live site. Every commit updates it automatically within a few 
 |---|---|
 | `index.html` | The structure and text of your site |
 | `styles.css` | How it looks: colours, fonts, spacing |
-| `data.js` | All your fake data (listings, prices, users…) |
+| `data.js` | The product name and pitch |
 | `app.js` | What the site *does* when people click things |
 | `project-notes/PROJECT_LOG.md` | Your team's record of prompts, problems and decisions |
 | `project-notes/BUSINESS_CASE.md` | The business reasoning behind your prototype |

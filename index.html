@@ -3,91 +3,327 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YourStartup</title>
-  <meta name="description" content="A student startup prototype for BSAD 281.">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Save today. Revisit tomorrow. Create digital time capsules filled with photos, letters, videos, music, and memories.">
+  <title>To My Future Self — little things, later</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- =========================================================
-       HEADER: logo text + navigation.
-       Each link points to a "view" further down the page (#home, #explore, #about).
-       ========================================================= -->
   <header class="site-header">
-    <a class="brand" href="#home" id="brand-name">YourStartup</a>
-    <nav aria-label="Main">
+    <a class="brand" href="#home" aria-label="To My Future Self home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>to my future self<span class="brand-period">.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#explore">Explore</a>
-      <a href="#about">About</a>
+      <a href="#letters">Letters</a>
+      <a href="#memories">Photo, video &amp; music</a>
+      <a href="#family-letters">Family letters</a>
+      <a href="#life-right-now">My life right now</a>
+      <a href="#my-capsules">My capsules</a>
     </nav>
+    <a class="header-cta" href="#letters">Write to future you <span aria-hidden="true">↗</span></a>
   </header>
 
   <main>
-
-    <!-- =======================================================
-         VIEW 1: HOME — what you do, for whom, and why it matters.
-         ======================================================= -->
-    <section id="home" data-view>
+    <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+    <section class="page-section" id="home" data-page="home">
       <div class="hero">
-        <p class="eyebrow">Prototype</p>
-        <h1 id="tagline">One sentence that says what your startup does.</h1>
-        <p class="lead" id="pitch">
-          Who is your customer, what problem do they have, and why is your
-          solution better than what they use today?
-        </p>
-        <a class="button" href="#explore">See it in action</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SAVE TODAY. REVISIT TOMORROW.</p>
+          <h1>Save today.<br>Revisit <em>tomorrow.</em></h1>
+          <p class="hero-lead">Create digital time capsules filled with photos, letters, videos, music, and memories. Lock them until a future date and rediscover who you were, what you loved, and what you dreamed about.</p>
+          <a class="button button-dark" href="#letters">Make your first capsule <span aria-hidden="true">↗</span></a>
+          <div class="hero-note">
+            <span class="note-sparkle" aria-hidden="true">✳</span>
+            <span>No rush. No audience. Just you, a little further down the road.</span>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Illustration of a sealed letter waiting to be opened">
+          <div class="sun-disc"></div>
+          <span class="art-sparkle sparkle-one" aria-hidden="true">✳</span>
+          <span class="art-sparkle sparkle-two" aria-hidden="true">✴</span>
+          <span class="art-dot dot-one" aria-hidden="true"></span>
+          <span class="art-dot dot-two" aria-hidden="true"></span>
+          <div class="letter-card">
+            <div class="letter-card-top"><span>FOR THE YOU THAT’S NEXT</span><span aria-hidden="true">↗</span></div>
+            <div class="letter-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="letter-stamp" aria-hidden="true">✳</div>
+            <div class="letter-card-bottom"><span>A SMALL TIME CAPSULE</span><span>NO. 001</span></div>
+          </div>
+          <div class="date-ticket"><span class="ticket-icon" aria-hidden="true">☼</span><span><b>Open when you’re ready</b><small>Your own little moment in time</small></span></div>
+          <span class="art-caption">a note from now, for later <span aria-hidden="true">↗</span></span>
+        </div>
       </div>
 
-      <div class="steps">
-        <div class="card">
-          <h2>1. Step one</h2>
-          <p>Describe the first thing a customer does.</p>
-        </div>
-        <div class="card">
-          <h2>2. Step two</h2>
-          <p>Describe what happens next.</p>
-        </div>
-        <div class="card">
-          <h2>3. Step three</h2>
-          <p>Describe the result the customer gets.</p>
-        </div>
+      <div class="how-it-works" aria-label="How it works">
+        <div class="how-heading"><span class="eyebrow">THREE LITTLE STEPS</span><span>Then let time do its thing.</span></div>
+        <div class="how-step"><span class="step-number">01</span><span><b>Get it out</b><small>Write a letter, save a memory, or snapshot today.</small></span></div>
+        <span class="step-arrow" aria-hidden="true">↗</span>
+        <div class="how-step"><span class="step-number">02</span><span><b>Pick a day</b><small>Choose when your future self can open it.</small></span></div>
+        <span class="step-arrow" aria-hidden="true">↗</span>
+        <div class="how-step"><span class="step-number">03</span><span><b>Meet yourself</b><small>Come back when the day finally arrives.</small></span></div>
       </div>
+
+      <section class="milestones-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A DATE WORTH REMEMBERING</p>
+            <h2>Save a note for a milestone<span class="heading-period">.</span></h2>
+            <p class="section-subtitle">A little message for a big day. Choose the real date when you make your capsule.</p>
+          </div>
+        </div>
+        <div class="milestone-grid">
+          <article class="milestone-card">
+            <span class="milestone-icon" aria-hidden="true">✿</span>
+            <div><h3>Your 21st birthday</h3><p>What do you hope you’ll remember?</p></div>
+            <button type="button" class="milestone-link" data-milestone="21st birthday">Choose date ↗</button>
+          </article>
+          <article class="milestone-card">
+            <span class="milestone-icon" aria-hidden="true">✳</span>
+            <div><h3>Graduation day</h3><p>A note for the end of this chapter.</p></div>
+            <button type="button" class="milestone-link" data-milestone="Graduation day">Choose date ↗</button>
+          </article>
+          <article class="milestone-card">
+            <span class="milestone-icon" aria-hidden="true">☼</span>
+            <div><h3>One year from now</h3><p>See how much can change in a year.</p></div>
+            <button type="button" class="milestone-link" data-milestone="One year from now" data-date-offset="1">Start a capsule ↗</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing-note">
+        <span class="closing-flower" aria-hidden="true">✳</span>
+        <div><p class="eyebrow">A GENTLE REMINDER</p><h2>You don’t have to have it all figured out.</h2><p>Just leave a little something for the you who’s trying.</p></div>
+        <a class="text-link" href="#letters">Leave a note for later <span aria-hidden="true">↗</span></a>
+      </section>
     </section>
 
-    <!-- =======================================================
-         VIEW 2: EXPLORE — a list built from the fake data in data.js.
-         ======================================================= -->
-    <section id="explore" data-view hidden>
-      <h1>Explore</h1>
-      <p class="muted">These examples are fake. They come from <code>data.js</code>.</p>
-
-      <label class="search">
-        <span>Search</span>
-        <input type="search" id="search-box" placeholder="Type to filter…">
-      </label>
-
-      <p class="muted" id="saved-count"></p>
-      <div class="grid" id="listing-grid"></div>
-      <p class="empty" id="empty-message" hidden>Nothing matches your search.</p>
+    <section class="page-section content-page" id="letters" data-page="letters" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">A LETTER ACROSS TIME</p>
+        <h1>Letters to future you<span class="heading-period">.</span></h1>
+        <p>Write the words you want to come back to. Choose when your future self gets to read them.</p>
+      </div>
+      <div class="page-action-card">
+        <div><span class="page-action-icon" aria-hidden="true">✉</span><h2>Leave yourself a little note.</h2><p>Celebrate a win, ask a question, or tell yourself what you hope you’ll remember. Keep it private or share it with family and friends after it opens.</p></div>
+        <button class="button button-dark create-trigger" data-composer-type="letter" type="button">Write a letter <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="page-list-heading"><h2>Your letters</h2><a href="#my-capsules">See all capsules ↗</a></div>
+      <div class="capsule-grid page-capsule-grid" id="letters-grid" aria-live="polite"></div>
+      <p class="page-empty" id="letters-empty">Your first letter is waiting to be written.</p>
     </section>
 
-    <!-- =======================================================
-         VIEW 3: ABOUT — your team and your story.
-         ======================================================= -->
-    <section id="about" data-view hidden>
-      <h1>About us</h1>
-      <p>Tell the story of why your team started this company.</p>
-      <p>Use first names only, or no names at all — this site is public.</p>
+    <section class="page-section content-page" id="memories" data-page="memories" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">A MOMENT, SAVED FOR LATER</p>
+        <h1>Photo, video &amp; music memories<span class="heading-period">.</span></h1>
+        <p>Save a little piece of today. Your photos, short videos, and music clips will be tucked away until the date you choose.</p>
+      </div>
+      <div class="page-action-card">
+        <div><span class="page-action-icon" aria-hidden="true">▧</span><h2>Keep this moment close.</h2><p>Add up to three photos, videos, or music clips, then choose when you’d like to see or hear them again.</p></div>
+        <button class="button button-dark create-trigger" data-composer-type="memory" type="button">Save a memory <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="media-note">Images up to 1 MB; videos and audio up to 2 MB each. Media stays in this browser and isn’t backed up.</p>
+      <div class="page-list-heading"><h2>Your memories</h2><a href="#my-capsules">See all capsules ↗</a></div>
+      <div class="capsule-grid page-capsule-grid" id="memories-grid" aria-live="polite"></div>
+      <p class="page-empty" id="memories-empty">No memories tucked away yet.</p>
+    </section>
+
+    <section class="page-section content-page" id="family-letters" data-page="family-letters" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">WORDS FOR A BIG DAY</p>
+        <h1>Letters from family &amp; friends<span class="heading-period">.</span></h1>
+        <p>A grandparent can write for graduation. A parent can write for a wedding. Pick the day, and the letter stays out of the recipient’s inbox until then.</p>
+      </div>
+      <aside class="demo-notice">
+        <b>Local demo, not real delivery</b>
+        <span>Friend profiles and letters are saved only in this browser. There are no accounts, emails, or cross-device delivery. Anyone using this device can switch inbox profiles, so don’t use real private letters.</span>
+      </aside>
+
+      <div class="friend-columns">
+        <section class="friend-panel" aria-labelledby="friends-heading">
+          <p class="eyebrow">YOUR DEMO CONTACTS</p>
+          <h2 id="friends-heading">Add a friend or family member</h2>
+          <form id="friend-form" class="friend-form">
+            <label class="field-label" for="friend-name">Their name</label>
+            <input class="text-input" id="friend-name" name="name" type="text" maxlength="60" placeholder="Grandma, Alex, Dad..." required>
+            <p class="friend-form-error" id="friend-error" role="alert" hidden></p>
+            <button class="button button-dark" type="submit">＋ Add profile</button>
+          </form>
+          <ul class="friend-list" id="friend-list" aria-live="polite"></ul>
+          <p class="page-empty friend-empty" id="friend-empty">Add a name to create a demo inbox profile.</p>
+        </section>
+
+        <section class="friend-panel" aria-labelledby="compose-family-heading">
+          <p class="eyebrow">A LETTER FOR LATER</p>
+          <h2 id="compose-family-heading">Write someone a future letter</h2>
+          <form id="family-letter-form" class="family-letter-form">
+            <label class="field-label" for="family-sender">Your name</label>
+            <input class="text-input" id="family-sender" name="sender" type="text" maxlength="60" placeholder="Grandpa, Mom, Jordan..." required>
+            <label class="field-label" for="family-recipient">Send to</label>
+            <select class="text-input" id="family-recipient" name="recipient" required>
+              <option value="">Add a friend profile first</option>
+            </select>
+            <label class="field-label" for="family-title">Letter title <span>(optional)</span></label>
+            <input class="text-input" id="family-title" name="title" type="text" maxlength="70" placeholder="For your graduation day">
+            <label class="field-label" for="family-message">Write your letter</label>
+            <textarea class="text-input message-input" id="family-message" name="message" maxlength="5000" placeholder="Dear..." required></textarea>
+            <label class="field-label" for="family-open-date">When may they read it?</label>
+            <input class="text-input date-input" id="family-open-date" name="openDate" type="date" required>
+            <p class="date-hint">It won’t appear in their inbox before this day.</p>
+            <p class="friend-form-error" id="family-letter-error" role="alert" hidden></p>
+            <button class="button button-dark" id="family-send-button" type="submit" disabled>Seal this letter <span aria-hidden="true">↗</span></button>
+            <p class="family-letter-success" id="family-letter-success" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="friend-inbox" aria-labelledby="inbox-heading">
+        <div class="page-list-heading">
+          <div><p class="eyebrow">THE RECIPIENT’S VIEW</p><h2 id="inbox-heading">Inbox</h2></div>
+          <label class="inbox-profile">Viewing as
+            <select class="text-input" id="inbox-profile" aria-label="Choose a demo inbox profile"></select>
+          </label>
+        </div>
+        <p class="inbox-note">Letters only appear here on or after their opening date. No reminder is sent in this demo.</p>
+        <div class="incoming-letters" id="incoming-letters" aria-live="polite"></div>
+        <p class="page-empty" id="inbox-empty">No letters to open yet.</p>
+      </section>
+    </section>
+
+    <section class="page-section content-page" id="life-right-now" data-page="life-right-now" hidden>
+      <div class="page-intro">
+        <p class="eyebrow">A SNAPSHOT OF THIS CHAPTER</p>
+        <h1>My life right now<span class="heading-period">.</span></h1>
+        <p>Leave a small record of the everyday things future you might forget—the good, the messy, and the in-between.</p>
+      </div>
+      <form class="snapshot-form" id="snapshot-form">
+        <label class="field-label" for="snapshot-title">Give this chapter a name <span>(optional)</span></label>
+        <input class="text-input" id="snapshot-title" name="title" type="text" maxlength="70" placeholder="A season of figuring it out">
+        <label class="field-label" for="snapshot-day">What does an ordinary day look like for you?</label>
+        <textarea class="text-input snapshot-input" id="snapshot-day" name="day" maxlength="1500" placeholder="The little routines, the places you go, the people you see..."></textarea>
+        <label class="field-label" for="snapshot-loving">What are you loving lately?</label>
+        <textarea class="text-input snapshot-input" id="snapshot-loving" name="loving" maxlength="1000" placeholder="A song on repeat, a comfort meal, a new favorite..."></textarea>
+        <label class="field-label" for="snapshot-future">What are you hoping for?</label>
+        <textarea class="text-input snapshot-input" id="snapshot-future" name="future" maxlength="1000" placeholder="Big plans or just making it through the week..."></textarea>
+        <p class="form-error" id="snapshot-error" role="alert" hidden></p>
+        <button class="button button-dark" type="submit">Save this snapshot <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="page-list-heading snapshot-list-heading"><h2>Past chapters</h2><span>Only you, on this device</span></div>
+      <div class="snapshot-list" id="snapshot-list" aria-live="polite"></div>
+      <p class="page-empty" id="snapshots-empty">Each time you save, another little chapter will be here.</p>
+    </section>
+
+    <section class="page-section capsules-section" id="my-capsules" data-page="capsules" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR OWN LITTLE CORNER</p>
+          <h2>Time capsules<span class="heading-period">.</span></h2>
+          <p class="section-subtitle">A few words from you, for you.</p>
+        </div>
+        <button class="button button-dark create-trigger" type="button">＋ <span>Write a capsule</span></button>
+      </div>
+
+      <div class="capsule-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter capsules">
+          <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+          <button type="button" class="filter-tab" data-filter="waiting" aria-pressed="false">Waiting <span id="waiting-count">0</span></button>
+          <button type="button" class="filter-tab" data-filter="ready" aria-pressed="false">Ready to open <span id="ready-count">0</span></button>
+        </div>
+        <p class="private-note"><span aria-hidden="true">▣</span> Saved in this browser, not synced</p>
+      </div>
+
+      <div class="capsule-grid" id="capsule-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-sun" aria-hidden="true">✳</span>
+        <p class="empty-kicker">A little space for later</p>
+        <h3>Your story starts with one small note.</h3>
+        <p>Write down what’s on your mind today. Choose a day to open it, and it’ll be waiting right here when the time comes.</p>
+        <button class="button button-dark create-trigger" type="button">Write your first capsule <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="empty-state filter-empty" id="filter-empty" hidden>Nothing here just yet. Your future self will have to wait a little. <span aria-hidden="true">☼</span></p>
     </section>
 
   </main>
 
-  <!-- Keep this footer. Your site must say it is a student project. -->
   <footer class="site-footer">
-    <p>Student prototype for BSAD 281 at St. Francis Xavier University. Not a real company — all data is fictional.</p>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span>to my future self<span class="brand-period">.</span></span></a>
+    <p>A soft place to meet yourself, a little further down the road.</p>
+    <span class="student-note">Student project · Saved in this browser only (not encrypted or synced)</span>
   </footer>
 
-  <!-- Scripts load in this order: data first, then the code that uses it. -->
+  <dialog class="compose-dialog" id="compose-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+    <div><p class="eyebrow">A LITTLE SOMETHING FOR LATER</p><h2 id="dialog-title">Make a capsule<span class="heading-period">.</span></h2></div>
+      <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="capsule-form">
+      <label class="field-label" for="capsule-title">Give it a little name <span>(optional)</span></label>
+      <input class="text-input" id="capsule-title" name="title" type="text" maxlength="70" placeholder="A note for a rainy day">
+
+      <fieldset class="type-picker">
+        <legend class="field-label">What are you sending?</legend>
+        <div class="type-options">
+          <label class="type-option selected"><input type="radio" name="type" value="letter" checked><span aria-hidden="true">✉</span><b>A letter</b></label>
+          <label class="type-option"><input type="radio" name="type" value="journal"><span aria-hidden="true">✎</span><b>A journal</b></label>
+          <label class="type-option"><input type="radio" name="type" value="memory"><span aria-hidden="true">▧</span><b>A memory</b></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="privacy-picker" id="privacy-field">
+        <legend class="field-label">Who can read this letter?</legend>
+        <div class="privacy-options">
+          <label class="privacy-option selected">
+            <input type="radio" name="visibility" value="private" checked>
+            <span><b>Keep it private</b><small>Stays in this browser.</small></span>
+          </label>
+          <label class="privacy-option">
+            <input type="radio" name="visibility" value="share-on-open">
+            <span><b>Share when it opens</b><small>Choose people after it unlocks.</small></span>
+          </label>
+        </div>
+        <p class="privacy-hint" id="privacy-hint">Your letter stays private unless you choose to share it.</p>
+      </fieldset>
+
+      <label class="field-label" for="capsule-message">Write whatever’s on your mind <span id="message-optional">(required)</span></label>
+      <textarea class="text-input message-input" id="capsule-message" name="message" maxlength="5000" placeholder="Hey, future me..." required></textarea>
+      <div class="field-meta"><span id="message-privacy-note">This letter stays in the browser until its opening date.</span><span id="character-count">0 / 5000</span></div>
+
+      <div class="photo-field" id="photo-field" hidden>
+        <label class="field-label" id="media-label" for="capsule-media">Add photos, videos, or music <span>(up to 3 memories)</span></label>
+        <input class="text-input file-input" id="capsule-media" name="media" type="file" accept="image/*,video/*,audio/*" multiple>
+        <p class="date-hint" id="media-hint">Photos up to 1 MB; videos and audio up to 2 MB each.</p>
+        <div class="photo-previews" id="photo-previews"></div>
+      </div>
+
+      <label class="field-label date-label" for="open-date">When should it find you?</label>
+      <input class="text-input date-input" id="open-date" name="openDate" type="date" required>
+      <p class="date-hint">Pick a day in the future. It’ll stay sealed until then.</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet close-dialog" type="button">Maybe later</button>
+        <button class="button button-dark submit-button" type="submit">Seal this capsule <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="read-dialog" id="read-dialog" aria-labelledby="read-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow" id="read-eyebrow">A NOTE FROM YOUR PAST SELF</p><h2 id="read-title"></h2></div>
+      <button class="icon-button close-read-dialog" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="read-date" id="read-date"></p>
+    <div class="read-content" id="read-content"></div>
+    <div class="read-photos" id="read-photos"></div>
+    <p class="share-helper" id="share-helper" hidden>You choose the people or app in your device’s share menu. Nothing is sent automatically.</p>
+    <p class="share-feedback" id="share-feedback" role="status" aria-live="polite"></p>
+    <p class="read-signoff">With love, from you <span aria-hidden="true">✳</span></p>
+    <button class="button button-dark share-letter-button" id="share-letter" type="button" hidden>Share with family or friends <span aria-hidden="true">↗</span></button>
+    <button class="button button-quiet close-read-dialog" type="button">Close this little moment</button>
+  </dialog>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

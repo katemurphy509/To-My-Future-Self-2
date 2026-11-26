@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#0b1530">
   <meta name="description" content="Save today. Revisit tomorrow. Create digital time capsules filled with photos, letters, videos, music, and memories.">
   <title>To My Future Self — little things, later</title>
   <link rel="stylesheet" href="styles.css">
@@ -191,6 +191,13 @@
         <div class="incoming-letters" id="incoming-letters" aria-live="polite"></div>
         <p class="page-empty" id="inbox-empty">No letters to open yet.</p>
       </section>
+
+      <details class="sender-countdowns">
+        <summary>Sender view: countdowns for scheduled letters</summary>
+        <p class="countdown-disclaimer">This list is part of the shared-browser demo and isn’t private from other people using this device.</p>
+        <div class="countdown-list" id="family-countdowns" aria-live="polite"></div>
+        <p class="page-empty" id="countdowns-empty">No sealed family letters are scheduled right now.</p>
+      </details>
     </section>
 
     <section class="page-section content-page" id="life-right-now" data-page="life-right-now" hidden>
@@ -210,6 +217,7 @@
         <textarea class="text-input snapshot-input" id="snapshot-future" name="future" maxlength="1000" placeholder="Big plans or just making it through the week..."></textarea>
         <p class="form-error" id="snapshot-error" role="alert" hidden></p>
         <button class="button button-dark" type="submit">Save this snapshot <span aria-hidden="true">↗</span></button>
+        <p class="snapshot-success" id="snapshot-success" role="status" aria-live="polite" hidden></p>
       </form>
       <div class="page-list-heading snapshot-list-heading"><h2>Past chapters</h2><span>Only you, on this device</span></div>
       <div class="snapshot-list" id="snapshot-list" aria-live="polite"></div>

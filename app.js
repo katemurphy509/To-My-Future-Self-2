@@ -33,6 +33,7 @@
   let activeFilter = "all";
   let previewUrls = [];
   let activeShareCapsule = null;
+  let countdownDate = localDateString(new Date());
   let capsules = loadCapsules();
   let snapshots = loadSnapshots();
   let friends = loadFriends();
@@ -390,6 +391,7 @@
     inboxProfile.disabled = friends.length === 0;
 
     renderIncomingLetters();
+    renderFamilyCountdowns();
   }
 
   function createOption(value, label) {
@@ -439,6 +441,57 @@
     inbox.replaceChildren.apply(inbox, cards);
     inbox.hidden = available.length === 0;
     empty.hidden = available.length !== 0;
+  }
+
+  function renderFamilyCountdowns() {
+    const list = document.getElementById("family-countdowns");
+    const empty = document.getElementById("countdowns-empty");
+    const upcoming = familyLetters.filter(function (letter) {
+      return letter.openDate > localDateString(new Date());
+    }).sort(function (first, second) {
+      return first.openDate.localeCompare(second.openDate);
+    });
+    const cards = upcoming.map(function (letter) {
+      const card = document.createElement("article");
+      card.className = "countdown-card";
+      const title = document.createElement("h3");
+      title.textContent = letter.title || "A letter for " + letter.recipientName;
+      const recipient = document.createElement("p");
+      recipient.textContent = "For " + letter.recipientName + " · opens " + formatDate(letter.openDate);
+      const clock = document.createElement("p");
+      clock.className = "countdown-clock";
+      clock.dataset.openDate = letter.openDate;
+      clock.textContent = formatCountdown(letter.openDate);
+      card.append(title, recipient, clock);
+      return card;
+    });
+    list.replaceChildren.apply(list, cards);
+    list.hidden = upcoming.length === 0;
+    empty.hidden = upcoming.length !== 0;
+  }
+
+  function formatCountdown(dateString) {
+    const parts = dateString.split("-").map(Number);
+    const target = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+    const remaining = Math.max(0, target - Date.now());
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    return days + "d " + String(hours).padStart(2, "0") + "h " +
+      String(minutes).padStart(2, "0") + "m " + String(seconds).padStart(2, "0") + "s";
+  }
+
+  function updateCountdowns() {
+    const today = localDateString(new Date());
+    if (today !== countdownDate) {
+      countdownDate = today;
+      renderFamilyLetters();
+      return;
+    }
+    document.querySelectorAll(".countdown-clock").forEach(function (clock) {
+      clock.textContent = formatCountdown(clock.dataset.openDate);
+    });
   }
 
   function openCapsule(capsule) {
@@ -880,12 +933,16 @@
   });
 
   const snapshotForm = document.getElementById("snapshot-form");
+  let savingSnapshot = false;
   snapshotForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (savingSnapshot) return;
     const day = document.getElementById("snapshot-day").value.trim();
     const loving = document.getElementById("snapshot-loving").value.trim();
     const future = document.getElementById("snapshot-future").value.trim();
     const error = document.getElementById("snapshot-error");
+    const success = document.getElementById("snapshot-success");
+    success.hidden = true;
     if (!day && !loving && !future) {
       error.textContent = "Add at least one little detail about life right now.";
       error.hidden = false;
@@ -902,17 +959,25 @@
       future: future,
       createdAt: new Date().toISOString()
     };
-    snapshots.unshift(snapshot);
-    if (!saveSnapshots()) {
-      snapshots.shift();
-      error.textContent = "This browser ran out of space, so your life snapshot couldn’t be saved.";
-      error.hidden = false;
-      return;
+    savingSnapshot = true;
+    try {
+      snapshots.unshift(snapshot);
+      if (!saveSnapshots()) {
+        snapshots.shift();
+        error.textContent = "This browser ran out of space, so your life snapshot couldn’t be saved.";
+        error.hidden = false;
+        return;
+      }
+      event.currentTarget.reset();
+      renderSnapshots();
+      success.textContent = "Your snapshot has been saved.";
+      success.hidden = false;
+    } finally {
+      savingSnapshot = false;
     }
-    snapshotForm.reset();
-    renderSnapshots();
   });
 
   render();
   showPage();
+  window.setInterval(updateCountdowns, 1000);
 })();

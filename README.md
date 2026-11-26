@@ -54,7 +54,7 @@ Capsules unlock when you return to the site on or after their selected date. Ima
 
 Letters can include up to three photos. They are private by default. You can choose **Share when it opens**; after the letter unlocks, use your device's share menu to choose family or friends, or copy the text to send yourself. Nothing is sent automatically, and the site does not create public links or store a shared copy online.
 
-The **Family letters** page demonstrates letters from one person to another: add a named inbox profile, write a letter as a sender, choose the recipient and future opening date, then switch to that profile's inbox to read it on or after the date. This is only a same-browser simulation. It has no accounts, identity checks, cross-device delivery, or notifications; anyone using the browser can switch profiles, and the saved content is not confidential. A real family-letter service would need secure accounts and server-side storage and date-based delivery.
+The **Family letters** page demonstrates letters from one person to another: add a named inbox profile, write a letter as a sender, choose the recipient and future opening date, then switch to that profile's inbox to read it on or after the date. Expand **Sender view: countdowns for scheduled letters** to see a live countdown for each sealed letter. This is only a same-browser simulation. It has no accounts, identity checks, cross-device delivery, or notifications; anyone using the browser can switch profiles, and the saved content is not confidential. A real family-letter service would need secure accounts and server-side storage and date-based delivery.
 
 ## Step 4 — Build with Copilot
 

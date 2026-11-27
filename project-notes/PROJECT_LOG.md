@@ -4,7 +4,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 **Team name:** Kate Murphy
 **Startup name:** To My Future Self
-**Live site link:**
+**Live site link:**https://didactic-fiesta-vpw4vjqrpjrgh4vj-3002.app.github.dev/
 
 ---
 
